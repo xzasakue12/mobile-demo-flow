@@ -1,11 +1,11 @@
 {
-    "name": "flutter_ewallet_demo",
-    "short_name": "flutter_ewallet_demo",
+    "name": "PayFlow — Flutter E-Wallet Demo",
+    "short_name": "PayFlow",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0e1013",
+    "theme_color": "#0e1013",
+    "description": "Interactive mock e-wallet demo built with Flutter.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

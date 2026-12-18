@@ -1,10 +1,23 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <base href="$FLUTTER_BASE_HREF">
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="PayFlow — Interactive Flutter E-Wallet Showcase built with HydratedBloc, GoRouter, GetIt & Mocktail tests.">
+  <meta name="theme-color" content="#0e1013">
+
+  <!-- Link previews (LINE, Facebook, LinkedIn, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PayFlow — Flutter E-Wallet Demo">
+  <meta property="og:description" content="Interactive mock e-wallet: top-up, transfer, QR pay, bills and digital slips. Flutter + HydratedBloc + GoRouter.">
+  <meta property="og:url" content="https://xzasakue12.github.io/mobile-demo-flow/">
+  <meta property="og:image" content="https://xzasakue12.github.io/mobile-demo-flow/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="PayFlow Demo">
@@ -19,9 +32,79 @@
       background-color: #0e1013;
       height: 100%;
     }
+    /* Shown instantly while the Flutter engine downloads, removed on the
+       first Flutter frame (see script below). */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background:
+        radial-gradient(60% 50% at 50% 38%, rgba(16, 185, 129, .16), transparent 70%),
+        #0e1013;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      transition: opacity .45s ease, transform .45s ease;
+    }
+    #splash.done { opacity: 0; transform: scale(1.02); pointer-events: none; }
+    .splash-logo {
+      width: 76px; height: 76px; border-radius: 22px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, #0e7a56, #084c37 60%, #102521);
+      border: 1px solid rgba(255, 219, 112, .4);
+      box-shadow: 0 16px 40px rgba(16, 185, 129, .25);
+      animation: splash-float 2.4s ease-in-out infinite;
+    }
+    .splash-title { font-size: 22px; font-weight: 800; letter-spacing: -.4px; margin: 0; }
+    .splash-sub { font-size: 13px; color: #94a3b8; margin: -10px 0 0; }
+    .splash-bar {
+      width: 180px; height: 4px; border-radius: 4px; overflow: hidden;
+      background: #20242d;
+    }
+    .splash-bar::after {
+      content: ""; display: block; height: 100%; width: 40%; border-radius: 4px;
+      background: linear-gradient(90deg, #10b981, #ffdb70);
+      animation: splash-load 1.3s ease-in-out infinite;
+    }
+    @keyframes splash-load {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
+    }
+    @keyframes splash-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #splash { transition: none; }
+      .splash-logo, .splash-bar::after { animation: none; }
+      .splash-bar::after { width: 100%; opacity: .6; }
+    }
   </style>
 </head>
 <body>
+  <div id="splash" role="status" aria-live="polite">
+    <div class="splash-logo" aria-hidden="true">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="#ffdb70">
+        <path d="M21 7.28V5c0-1.1-.9-2-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-2.28A2 2 0 0 0 22 15V9a2 2 0 0 0-1-1.72zM20 9v6h-7V9h7zM5 19V5h14v2h-6a2 2 0 0 0-2 2v6c0 1.1.9 2 2 2h6v2H5z"/>
+        <circle cx="16" cy="12" r="1.5"/>
+      </svg>
+    </div>
+    <p class="splash-title">PayFlow</p>
+    <p class="splash-sub">Loading Flutter demo…</p>
+    <div class="splash-bar"></div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('splash');
+      if (!splash) return;
+      splash.classList.add('done');
+      setTimeout(function () { splash.remove(); }, 500);
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
