@@ -5,7 +5,9 @@ import '../models/wallet_transaction.dart';
 import 'wallet_repository.dart';
 
 class MockWalletRepository implements WalletRepository {
-  MockWalletRepository({this.simulatedDelay = const Duration(milliseconds: 350)});
+  MockWalletRepository({
+    this.simulatedDelay = const Duration(milliseconds: 350),
+  });
 
   final Duration simulatedDelay;
   int _txSequence = 100;

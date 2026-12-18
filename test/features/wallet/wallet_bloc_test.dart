@@ -65,8 +65,9 @@ void main() {
     HydratedBloc.storage = storage;
 
     repository = _MockWalletRepository();
-    when(() => repository.fetchInitialSnapshot())
-        .thenAnswer((_) async => seedSnapshot);
+    when(
+      () => repository.fetchInitialSnapshot(),
+    ).thenAnswer((_) async => seedSnapshot);
   });
 
   group('WalletBloc', () {
@@ -199,10 +200,8 @@ void main() {
     blocTest<WalletBloc, WalletState>(
       'toggles hideBalance flag cleanly',
       build: () => WalletBloc(repository: repository),
-      seed: () => const WalletState(
-        status: WalletStatus.ready,
-        account: seedAccount,
-      ),
+      seed: () =>
+          const WalletState(status: WalletStatus.ready, account: seedAccount),
       act: (bloc) => bloc.add(const WalletBalanceVisibilityToggled()),
       expect: () => [
         const WalletState(

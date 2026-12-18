@@ -22,7 +22,10 @@ class CurrencyFormatter {
     final y = dt.year.toString().substring(2);
     final m = dt.month.toString().padLeft(2, '0');
     final d = dt.day.toString().padLeft(2, '0');
-    final tail = (dt.millisecondsSinceEpoch % 1000000).toString().padLeft(6, '0');
+    final tail = (dt.millisecondsSinceEpoch % 1000000).toString().padLeft(
+      6,
+      '0',
+    );
     return 'PF$y$m$d-$tail';
   }
 }

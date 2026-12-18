@@ -19,10 +19,7 @@ class MerchantBill extends Equatable {
   final bool isPaid;
   final String? paidTransactionId;
 
-  MerchantBill copyWith({
-    bool? isPaid,
-    String? paidTransactionId,
-  }) {
+  MerchantBill copyWith({bool? isPaid, String? paidTransactionId}) {
     return MerchantBill(
       id: id,
       merchantName: merchantName,
@@ -60,12 +57,12 @@ class MerchantBill extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        merchantName,
-        category,
-        dueDateLabel,
-        amount,
-        isPaid,
-        paidTransactionId,
-      ];
+    id,
+    merchantName,
+    category,
+    dueDateLabel,
+    amount,
+    isPaid,
+    paidTransactionId,
+  ];
 }

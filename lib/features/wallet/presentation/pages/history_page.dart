@@ -30,8 +30,8 @@ class _HistoryPageState extends State<HistoryPage> {
             }
             if (_query.trim().isNotEmpty) {
               final q = _query.trim().toLowerCase();
-              final hay =
-                  '${tx.title} ${tx.counterparty} ${tx.referenceId}'.toLowerCase();
+              final hay = '${tx.title} ${tx.counterparty} ${tx.referenceId}'
+                  .toLowerCase();
               return hay.contains(q);
             }
             return true;
@@ -119,9 +119,7 @@ class _FilterChipItem extends StatelessWidget {
         selected: selected,
         selectedColor: AppTheme.gold.withValues(alpha: 0.2),
         backgroundColor: AppTheme.surfaceElevated,
-        side: BorderSide(
-          color: selected ? AppTheme.gold : AppTheme.border,
-        ),
+        side: BorderSide(color: selected ? AppTheme.gold : AppTheme.border),
         labelStyle: TextStyle(
           color: selected ? AppTheme.gold : AppTheme.textSecondary,
           fontWeight: FontWeight.w600,

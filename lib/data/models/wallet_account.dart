@@ -17,10 +17,7 @@ class WalletAccount extends Equatable {
   final double balance;
   final int rewardPoints;
 
-  WalletAccount copyWith({
-    double? balance,
-    int? rewardPoints,
-  }) {
+  WalletAccount copyWith({double? balance, int? rewardPoints}) {
     return WalletAccount(
       accountName: accountName,
       walletId: walletId,
@@ -55,11 +52,11 @@ class WalletAccount extends Equatable {
 
   @override
   List<Object?> get props => [
-        accountName,
-        walletId,
-        phoneNumber,
-        tier,
-        balance,
-        rewardPoints,
-      ];
+    accountName,
+    walletId,
+    phoneNumber,
+    tier,
+    balance,
+    rewardPoints,
+  ];
 }

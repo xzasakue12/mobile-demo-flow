@@ -5,8 +5,8 @@ import 'wallet_state.dart';
 
 class WalletBloc extends HydratedBloc<WalletEvent, WalletState> {
   WalletBloc({required WalletRepository repository})
-      : _repository = repository,
-        super(const WalletState()) {
+    : _repository = repository,
+      super(const WalletState()) {
     on<WalletStarted>(_onStarted);
     on<WalletTopUpRequested>(_onTopUpRequested);
     on<WalletTransferRequested>(_onTransferRequested);
@@ -79,12 +79,7 @@ class WalletBloc extends HydratedBloc<WalletEvent, WalletState> {
         ),
       );
     } catch (e) {
-      emit(
-        state.copyWith(
-          isSubmitting: false,
-          errorMessage: e.toString(),
-        ),
-      );
+      emit(state.copyWith(isSubmitting: false, errorMessage: e.toString()));
     }
   }
 
@@ -123,12 +118,7 @@ class WalletBloc extends HydratedBloc<WalletEvent, WalletState> {
         ),
       );
     } catch (e) {
-      emit(
-        state.copyWith(
-          isSubmitting: false,
-          errorMessage: e.toString(),
-        ),
-      );
+      emit(state.copyWith(isSubmitting: false, errorMessage: e.toString()));
     }
   }
 
@@ -166,12 +156,7 @@ class WalletBloc extends HydratedBloc<WalletEvent, WalletState> {
         ),
       );
     } catch (e) {
-      emit(
-        state.copyWith(
-          isSubmitting: false,
-          errorMessage: e.toString(),
-        ),
-      );
+      emit(state.copyWith(isSubmitting: false, errorMessage: e.toString()));
     }
   }
 
@@ -215,12 +200,7 @@ class WalletBloc extends HydratedBloc<WalletEvent, WalletState> {
         ),
       );
     } catch (e) {
-      emit(
-        state.copyWith(
-          isSubmitting: false,
-          errorMessage: e.toString(),
-        ),
-      );
+      emit(state.copyWith(isSubmitting: false, errorMessage: e.toString()));
     }
   }
 

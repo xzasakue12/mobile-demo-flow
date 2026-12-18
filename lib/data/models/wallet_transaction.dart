@@ -76,13 +76,13 @@ class WalletTransaction extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        referenceId,
-        type,
-        title,
-        counterparty,
-        amount,
-        timestamp,
-        note,
-      ];
+    id,
+    referenceId,
+    type,
+    title,
+    counterparty,
+    amount,
+    timestamp,
+    note,
+  ];
 }

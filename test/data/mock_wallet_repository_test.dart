@@ -12,12 +12,15 @@ void main() {
   });
 
   group('MockWalletRepository', () {
-    test('fetchInitialSnapshot returns seeded account, transactions, and bills', () async {
-      final snapshot = await repo.fetchInitialSnapshot();
-      expect(snapshot.account.balance, 12450.00);
-      expect(snapshot.transactions, isNotEmpty);
-      expect(snapshot.bills, isNotEmpty);
-    });
+    test(
+      'fetchInitialSnapshot returns seeded account, transactions, and bills',
+      () async {
+        final snapshot = await repo.fetchInitialSnapshot();
+        expect(snapshot.account.balance, 12450.00);
+        expect(snapshot.transactions, isNotEmpty);
+        expect(snapshot.bills, isNotEmpty);
+      },
+    );
 
     test('topUp creates credit transaction and validates limits', () async {
       final tx = await repo.topUp(
@@ -39,17 +42,20 @@ void main() {
       );
     });
 
-    test('transfer throws WalletFailure when balance is insufficient', () async {
-      expect(
-        () => repo.transfer(
-          currentBalance: 200,
-          recipientName: 'Napat S.',
-          recipientId: '081-234-5678',
-          amount: 500,
-        ),
-        throwsA(isA<WalletFailure>()),
-      );
-    });
+    test(
+      'transfer throws WalletFailure when balance is insufficient',
+      () async {
+        expect(
+          () => repo.transfer(
+            currentBalance: 200,
+            recipientName: 'Napat S.',
+            recipientId: '081-234-5678',
+            amount: 500,
+          ),
+          throwsA(isA<WalletFailure>()),
+        );
+      },
+    );
 
     test('payMerchantBill rejects already paid bills', () async {
       const paidBill = MerchantBill(
