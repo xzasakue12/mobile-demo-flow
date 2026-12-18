@@ -15,8 +15,23 @@ class AppTheme {
   static const Color textSecondary = Color(0xFFCBD5E1);
   static const Color textMuted = Color(0xFF94A3B8);
 
+  /// Bundled UI font (Latin) with a Thai fallback that also supplies the
+  /// baht sign. Both are SIL OFL 1.1, see assets/fonts/OFL-*.txt.
+  static const String fontFamily = 'Manrope';
+  static const List<String> fontFallback = ['NotoSansThai'];
+
+  /// Fixed-width digits so amounts do not jitter while they animate.
+  static const List<FontFeature> tabularFigures = [
+    FontFeature.tabularFigures(),
+  ];
+
   static ThemeData darkTheme() {
-    final base = ThemeData.dark(useMaterial3: true);
+    final base = ThemeData(
+      brightness: Brightness.dark,
+      useMaterial3: true,
+      fontFamily: fontFamily,
+      fontFamilyFallback: fontFallback,
+    );
     return base.copyWith(
       scaffoldBackgroundColor: canvas,
       colorScheme: const ColorScheme.dark(
@@ -32,6 +47,8 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontFamilyFallback: fontFallback,
           fontSize: 19,
           fontWeight: FontWeight.w700,
           color: textPrimary,
@@ -78,6 +95,8 @@ class AppTheme {
           foregroundColor: const Color(0xFF052E20),
           minimumSize: const Size.fromHeight(52),
           textStyle: const TextStyle(
+            fontFamily: fontFamily,
+            fontFamilyFallback: fontFallback,
             fontSize: 15,
             fontWeight: FontWeight.w700,
           ),
@@ -98,7 +117,11 @@ class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: surfaceElevated,
-        contentTextStyle: const TextStyle(color: textPrimary),
+        contentTextStyle: const TextStyle(
+          color: textPrimary,
+          fontFamily: fontFamily,
+          fontFamilyFallback: fontFallback,
+        ),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
