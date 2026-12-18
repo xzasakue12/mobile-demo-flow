@@ -45,13 +45,13 @@ class _TransferPageState extends State<TransferPage> {
       return;
     }
     context.read<WalletBloc>().add(
-          WalletTransferRequested(
-            recipientName: _nameController.text,
-            recipientId: _idController.text,
-            amount: amount,
-            note: _noteController.text,
-          ),
-        );
+      WalletTransferRequested(
+        recipientName: _nameController.text,
+        recipientId: _idController.text,
+        amount: amount,
+        note: _noteController.text,
+      ),
+    );
   }
 
   @override
@@ -62,14 +62,14 @@ class _TransferPageState extends State<TransferPage> {
           prev.errorMessage != curr.errorMessage,
       listener: (context, state) {
         if (state.errorMessage != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.errorMessage!)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(state.errorMessage!)));
           context.read<WalletBloc>().add(const WalletFeedbackCleared());
         } else if (state.lastCompletedTransaction != null) {
           final txId = state.lastCompletedTransaction!.id;
           context.read<WalletBloc>().add(const WalletFeedbackCleared());
-          context.pushReplacement('/slip/$txId');
+          context.pushReplacement('/slip/$txId?fresh=1');
         }
       },
       child: Scaffold(
@@ -116,8 +116,9 @@ class _TransferPageState extends State<TransferPage> {
                         child: ChoiceChip(
                           label: Text(name),
                           selected: selected,
-                          selectedColor:
-                              AppTheme.emerald.withValues(alpha: 0.22),
+                          selectedColor: AppTheme.emerald.withValues(
+                            alpha: 0.22,
+                          ),
                           backgroundColor: AppTheme.surfaceElevated,
                           side: BorderSide(
                             color: selected
@@ -154,8 +155,9 @@ class _TransferPageState extends State<TransferPage> {
                 const SizedBox(height: 14),
                 TextField(
                   controller: _amountController,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w800,

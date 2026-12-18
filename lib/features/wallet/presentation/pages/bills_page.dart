@@ -32,9 +32,9 @@ class BillsPage extends StatelessWidget {
             children: [
               Text(
                 'Confirm Bill Payment',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 14),
               _SheetRow('Merchant', bill.merchantName),
@@ -68,14 +68,14 @@ class BillsPage extends StatelessWidget {
           prev.errorMessage != curr.errorMessage,
       listener: (context, state) {
         if (state.errorMessage != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.errorMessage!)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(state.errorMessage!)));
           context.read<WalletBloc>().add(const WalletFeedbackCleared());
         } else if (state.lastCompletedTransaction != null) {
           final txId = state.lastCompletedTransaction!.id;
           context.read<WalletBloc>().add(const WalletFeedbackCleared());
-          context.pushReplacement('/slip/$txId');
+          context.pushReplacement('/slip/$txId?fresh=1');
         }
       },
       child: Scaffold(
@@ -106,10 +106,11 @@ class BillsPage extends StatelessWidget {
                         width: 44,
                         height: 44,
                         decoration: BoxDecoration(
-                          color: (bill.isPaid
-                                  ? AppTheme.emerald
-                                  : const Color(0xFFFB923C))
-                              .withValues(alpha: 0.14),
+                          color:
+                              (bill.isPaid
+                                      ? AppTheme.emerald
+                                      : const Color(0xFFFB923C))
+                                  .withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Icon(
@@ -162,8 +163,9 @@ class BillsPage extends StatelessWidget {
                           ),
                           onPressed: bill.paidTransactionId == null
                               ? null
-                              : () =>
-                                  context.push('/slip/${bill.paidTransactionId}'),
+                              : () => context.push(
+                                  '/slip/${bill.paidTransactionId}',
+                                ),
                           child: const Text('Slip'),
                         )
                       else
@@ -174,8 +176,11 @@ class BillsPage extends StatelessWidget {
                           ),
                           onPressed: state.isSubmitting
                               ? null
-                              : () =>
-                                  _showConfirmPaySheet(context, bill, balance),
+                              : () => _showConfirmPaySheet(
+                                  context,
+                                  bill,
+                                  balance,
+                                ),
                           child: const Text('Pay'),
                         ),
                     ],

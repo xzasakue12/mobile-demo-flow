@@ -8,6 +8,7 @@ import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/wallet/bloc/wallet_bloc.dart';
 import 'features/wallet/bloc/wallet_event.dart';
+import 'features/wallet/presentation/inspector/bloc_inspector.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,6 +20,9 @@ Future<void> main() async {
             (await getApplicationDocumentsDirectory()).path,
           ),
   );
+
+  // Feeds the desktop "Live Bloc Inspector" panel. Not set in tests.
+  Bloc.observer = const InspectorBlocObserver();
 
   setupDependencies();
   runApp(const PayFlowApp());

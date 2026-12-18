@@ -40,11 +40,8 @@ class _TopUpPageState extends State<TopUpPage> {
       return;
     }
     context.read<WalletBloc>().add(
-          WalletTopUpRequested(
-            amount: amount,
-            sourceChannel: _selectedChannel,
-          ),
-        );
+      WalletTopUpRequested(amount: amount, sourceChannel: _selectedChannel),
+    );
   }
 
   @override
@@ -55,14 +52,14 @@ class _TopUpPageState extends State<TopUpPage> {
           prev.errorMessage != curr.errorMessage,
       listener: (context, state) {
         if (state.errorMessage != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.errorMessage!)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(state.errorMessage!)));
           context.read<WalletBloc>().add(const WalletFeedbackCleared());
         } else if (state.lastCompletedTransaction != null) {
           final txId = state.lastCompletedTransaction!.id;
           context.read<WalletBloc>().add(const WalletFeedbackCleared());
-          context.pushReplacement('/slip/$txId');
+          context.pushReplacement('/slip/$txId?fresh=1');
         }
       },
       child: Scaffold(
@@ -113,7 +110,9 @@ class _TopUpPageState extends State<TopUpPage> {
                     borderRadius: BorderRadius.circular(14),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 13),
+                        horizontal: 14,
+                        vertical: 13,
+                      ),
                       decoration: BoxDecoration(
                         color: AppTheme.surface,
                         borderRadius: BorderRadius.circular(14),
@@ -159,8 +158,9 @@ class _TopUpPageState extends State<TopUpPage> {
                 const SizedBox(height: 10),
                 TextField(
                   controller: _amountController,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   style: const TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,

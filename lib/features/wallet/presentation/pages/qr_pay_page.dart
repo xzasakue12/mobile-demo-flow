@@ -8,6 +8,7 @@ import '../../../../core/utils/currency_formatter.dart';
 import '../../bloc/wallet_bloc.dart';
 import '../../bloc/wallet_event.dart';
 import '../../bloc/wallet_state.dart';
+import '../widgets/scanner_viewfinder.dart';
 
 class _MockQrMerchant {
   const _MockQrMerchant({
@@ -62,12 +63,12 @@ class _QrPayPageState extends State<QrPayPage> {
 
   void _confirmMerchantPay(_MockQrMerchant merchant) {
     context.read<WalletBloc>().add(
-          WalletQrPaymentRequested(
-            merchantName: merchant.name,
-            qrPayload: merchant.payload,
-            amount: merchant.amount,
-          ),
-        );
+      WalletQrPaymentRequested(
+        merchantName: merchant.name,
+        qrPayload: merchant.payload,
+        amount: merchant.amount,
+      ),
+    );
   }
 
   @override
@@ -78,14 +79,14 @@ class _QrPayPageState extends State<QrPayPage> {
           prev.errorMessage != curr.errorMessage,
       listener: (context, state) {
         if (state.errorMessage != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.errorMessage!)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(state.errorMessage!)));
           context.read<WalletBloc>().add(const WalletFeedbackCleared());
         } else if (state.lastCompletedTransaction != null) {
           final txId = state.lastCompletedTransaction!.id;
           context.read<WalletBloc>().add(const WalletFeedbackCleared());
-          context.pushReplacement('/slip/$txId');
+          context.pushReplacement('/slip/$txId?fresh=1');
         }
       },
       child: DefaultTabController(
@@ -128,19 +129,7 @@ class _QrPayPageState extends State<QrPayPage> {
                         ),
                         child: Column(
                           children: [
-                            Container(
-                              width: 68,
-                              height: 68,
-                              decoration: BoxDecoration(
-                                color: AppTheme.gold.withValues(alpha: 0.14),
-                                borderRadius: BorderRadius.circular(18),
-                              ),
-                              child: const Icon(
-                                Icons.qr_code_scanner_rounded,
-                                color: AppTheme.gold,
-                                size: 36,
-                              ),
-                            ),
+                            const ScannerViewfinder(),
                             const SizedBox(height: 12),
                             const Text(
                               'Simulated QR Camera Mode',
@@ -217,7 +206,8 @@ class _QrPayPageState extends State<QrPayPage> {
                                     const SizedBox(height: 4),
                                     Text(
                                       CurrencyFormatter.formatThb(
-                                          merchant.amount),
+                                        merchant.amount,
+                                      ),
                                       style: const TextStyle(
                                         color: AppTheme.gold,
                                         fontWeight: FontWeight.w800,
@@ -230,7 +220,8 @@ class _QrPayPageState extends State<QrPayPage> {
                                 style: FilledButton.styleFrom(
                                   minimumSize: const Size(82, 40),
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 14),
+                                    horizontal: 14,
+                                  ),
                                 ),
                                 onPressed: state.isSubmitting
                                     ? null
@@ -293,7 +284,8 @@ class _QrPayPageState extends State<QrPayPage> {
                               controller: _receiveAmountController,
                               keyboardType:
                                   const TextInputType.numberWithOptions(
-                                      decimal: true),
+                                    decimal: true,
+                                  ),
                               onChanged: (_) => setState(() {}),
                               decoration: const InputDecoration(
                                 labelText: 'Specify Amount (Optional)',
@@ -310,7 +302,9 @@ class _QrPayPageState extends State<QrPayPage> {
                                 if (!context.mounted) return;
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   const SnackBar(
-                                    content: Text('QR payload copied to clipboard.'),
+                                    content: Text(
+                                      'QR payload copied to clipboard.',
+                                    ),
                                   ),
                                 );
                               },
